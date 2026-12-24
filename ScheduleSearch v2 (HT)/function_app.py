@@ -570,6 +570,7 @@ def delete_route(req: func.HttpRequest) -> func.HttpResponse:
         for entity in entities:
             table_client2.delete_entity(partition_key=entity["PartitionKey"], row_key=entity["RowKey"])
 
+        table_client.delete_entity(partition_key=partition_key, row_key=row_key)
         return func.HttpResponse("Sucessfully Deleted",status_code=200)
     else:
         return func.HttpResponse("Access Denied",status_code=403)
